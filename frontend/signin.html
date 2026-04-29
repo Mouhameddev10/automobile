@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion — LUXE AUTO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="signin-page" data-google-client-id="">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="nav-link" style="display:flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;">
+                    <i class="fas fa-car-side"></i>
+                    <span>LUXE AUTO</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Accueil</a></li>
+                <li><a href="index.html#cars" class="nav-link">Voitures</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <main class="signin-main">
+        <div class="signin-card">
+            <h1 class="signin-title">Espace client</h1>
+            <p class="signin-intro">Créez un compte avec un nom et un mot de passe, ou connectez-vous avec Google pour profiter du site.</p>
+
+            <div class="signin-tabs" role="tablist">
+                <button type="button" class="signin-tab active" data-tab="login" role="tab">Connexion</button>
+                <button type="button" class="signin-tab" data-tab="register" role="tab">Inscription</button>
+            </div>
+
+            <div id="signin-msg" class="signin-msg" hidden></div>
+
+            <form id="form-login" class="signin-form" autocomplete="username">
+                <div class="form-group">
+                    <label for="login-name">Nom d’utilisateur</label>
+                    <input id="login-name" name="name" type="text" required placeholder="Votre nom">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe</label>
+                    <input id="login-password" name="password" type="password" required placeholder="Votre mot de passe">
+                </div>
+                <button type="submit" class="btn btn-primary signin-submit">Se connecter</button>
+            </form>
+
+            <form id="form-register" class="signin-form hidden" autocomplete="off">
+                <div class="form-group">
+                    <label for="reg-name">Nom d’utilisateur</label>
+                    <input id="reg-name" type="text" required minlength="2" placeholder="Choisissez un nom">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Mot de passe</label>
+                    <input id="reg-password" type="password" required minlength="6" placeholder="Au moins 6 caractères">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password2">Confirmer le mot de passe</label>
+                    <input id="reg-password2" type="password" required minlength="6" placeholder="Répétez le mot de passe">
+                </div>
+                <button type="submit" class="btn btn-primary signin-submit">Créer mon compte</button>
+            </form>
+
+            <div class="signin-divider"><span>ou</span></div>
+
+            <div id="google-wrap" class="google-wrap">
+                <p id="google-hint" class="signin-hint">Pour activer « Continuer avec Google », renseignez votre Client ID dans <code>signin.html</code> (attribut <code>data-google-client-id</code> sur <code>&lt;body&gt;</code>), puis créez un projet sur Google Cloud Console.</p>
+                <div id="google-btn-host"></div>
+            </div>
+
+            <p class="signin-footer">
+                <a href="index.html">← Retour au site sans compte</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="signin.js"></script>
+</body>
+</html>
